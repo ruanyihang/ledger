@@ -1,2 +1,28 @@
 <?php
 // 应用公共文件
+function dealReturn(callable $callback, string $successMsg = '操作成功', int $successCode = 0, int $errorCode = 1)
+{
+    try {
+        // 执行匿名函数
+        $data = $callback();
+
+        // 返回统一格式
+        return json([
+            'data' => $data,
+            'msg'  => $successMsg,
+            'code' => $successCode
+        ]);
+
+    } catch (\Exception $e) {
+        // 捕获异常
+        return json([
+            'data' => null,
+            'msg'  => $e->getMessage(),
+            'code' => $errorCode
+        ]);
+    }
+}
+function throw_exception($message, $code = 1)
+{
+    throw new \Exception($message, $code);
+}
