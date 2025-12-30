@@ -4,6 +4,7 @@ namespace app\admin\controller;
 
 use app\BaseController;
 use think\App;
+use think\captcha\facade\Captcha;
 use think\facade\Session;
 
 class Login extends BaseController
@@ -19,7 +20,8 @@ class Login extends BaseController
 
             // 验证用户名和密码（这里假设你有一个用户模型，并且使用密码加密）
             // 假设你的用户模型是app\model\User
-            $user = \app\model\Admin::where('admin_nickname', $admin_nickname)->find();
+            $user = \app\model\Admin::where('admin_nickname', $admin_nickname)
+                ->field('admin_id,admin_nickname')->find();
 
             if (!$user) {
                 throw_exception('用户不存在',1);
@@ -44,5 +46,8 @@ class Login extends BaseController
         return json(['code' => 200, 'msg' => '退出成功']);
     }
 
+    public function captcha(){
+        return Captcha::create();
+    }
 
 }

@@ -1,5 +1,7 @@
 <?php
 // 应用公共文件
+use think\facade\Session;
+
 function dealReturn(callable $callback, string $successMsg = '操作成功', int $successCode = 0, int $errorCode = 1)
 {
     try {
