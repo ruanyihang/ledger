@@ -16,26 +16,46 @@ const router = createRouter({
     {
       path: '/dashboard',
       name: 'dashboard',
-      component: () => import('../views/DashboardView.vue')
+      component: () => import('../views/DashboardView.vue'),
+      children: [
+        {
+          path: '/dashboard/users',
+          name: 'userList',
+          component: () => import('../views/UserList.vue')
+        },
+        {
+          path: '/dashboard/accounts',
+          name: 'accountList',
+          component: () => import('../views/Account.vue')
+        },
+        {
+          path: '/dashboard/reports',
+          name: 'reports',
+          component: () => import('../views/Reports.vue')
+        },
+        {
+          path: '/dashboard/transactions',
+          name: 'transactions',
+          component: () => import('../views/Transactions.vue')
+        }
+        ]
     }
   ]
 })
 
 // 路由守卫（登录验证）
 router.beforeEach((to, from, next) => {
-  const isLoggedIn = localStorage.getItem('admin_token') || sessionStorage.getItem('admin_token')
+  // const isLoggedIn = localStorage.getItem('admin_token') || sessionStorage.getItem('admin_token')
 
   // 如果未登录且访问的不是登录页，重定向到登录页
-  if (!isLoggedIn && to.name !== 'login') {
-    next('/login')
-  }
-  // 如果已登录且访问登录页，重定向到首页
-  else if (isLoggedIn && to.name === 'login') {
-    next('/dashboard')
-  }
-  else {
+  // if (!isLoggedIn && to.name !== 'login') {
+  //   next('/login')
+  // }else if (isLoggedIn && to.name === 'login') {
+  //   next('/dashboard')
+  // }
+  // else {
     next()
-  }
+  // }
 })
 
 export default router

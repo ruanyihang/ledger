@@ -6,7 +6,9 @@ function dealReturn(callable $callback, string $successMsg = '操作成功', int
 {
     try {
         // 执行匿名函数
+        \think\facade\Db::startTrans();
         $data = $callback();
+        \think\facade\Db::commit();
 
         // 返回统一格式
         return json([
@@ -16,6 +18,7 @@ function dealReturn(callable $callback, string $successMsg = '操作成功', int
         ]);
 
     } catch (\Exception $e) {
+        \think\facade\Db::rollback();
         // 捕获异常
         return json([
             'data' => null,

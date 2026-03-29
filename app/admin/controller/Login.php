@@ -21,7 +21,7 @@ class Login extends BaseController
             // 验证用户名和密码（这里假设你有一个用户模型，并且使用密码加密）
             // 假设你的用户模型是app\model\User
             $user = \app\model\Admin::where('admin_nickname', $admin_nickname)
-                ->field('admin_id,admin_nickname')->find();
+                ->field('admin_id,admin_nickname,admin_password')->find();
 
             if (!$user) {
                 throw_exception('用户不存在',1);
@@ -31,7 +31,11 @@ class Login extends BaseController
             if (!password_verify($admin_password, $user->admin_password)) {
                 throw_exception('密码错误',2);
             }
-
+            $captcha = $this->request->param('captcha');
+            if( !captcha_check($captcha ))
+            {
+                throw_exception('验证码错误',2);
+            }
             // 登录成功，设置session
             Session::set('admin_id', $user->admin_id);
 

@@ -24,7 +24,7 @@
               <span>用户管理</span>
             </template>
             <el-menu-item index="/dashboard/users">用户列表</el-menu-item>
-            <el-menu-item index="/dashboard/users/add">添加用户</el-menu-item>
+<!--            <el-menu-item index="/dashboard/users/add">添加用户</el-menu-item>-->
           </el-sub-menu>
           <el-sub-menu index="3">
             <template #title>
@@ -32,16 +32,15 @@
               <span>账户管理</span>
             </template>
             <el-menu-item index="/dashboard/accounts">账户列表</el-menu-item>
-            <el-menu-item index="/dashboard/transactions">交易记录</el-menu-item>
           </el-sub-menu>
-          <el-menu-item index="/dashboard/reports">
-            <el-icon><DataAnalysis /></el-icon>
-            <span>报表统计</span>
-          </el-menu-item>
-          <el-menu-item index="/dashboard/settings">
-            <el-icon><Setting /></el-icon>
-            <span>系统设置</span>
-          </el-menu-item>
+<!--          <el-menu-item index="/dashboard/reports">-->
+<!--            <el-icon><DataAnalysis /></el-icon>-->
+<!--            <span>报表统计</span>-->
+<!--          </el-menu-item>-->
+<!--          <el-menu-item index="/dashboard/settings">-->
+<!--            <el-icon><Setting /></el-icon>-->
+<!--            <span>系统设置</span>-->
+<!--          </el-menu-item>-->
         </el-menu>
       </el-aside>
 

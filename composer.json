@@ -28,7 +28,8 @@
         "overtrue/wechat": "~5.0",
         "topthink/think-queue": "^3.0",
         "topthink/think-multi-app": "^1.1",
-        "topthink/think-captcha": "^3.0"
+        "topthink/think-captcha": "^3.0",
+        "firebase/php-jwt": "^7.0"
     },
     "require-dev": {
         "topthink/think-dumper": "^1.0",

@@ -129,7 +129,7 @@
         </div>
 
         <div class="footer">
-          <p class="copyright">© 2024 账本管理系统 版权所有</p>
+          <p class="copyright">© 2025 账本管理系统 版权所有</p>
           <div class="footer-links">
             <el-link type="info" :underline="false">用户协议</el-link>
             <el-divider direction="vertical" />
@@ -213,7 +213,7 @@ const loginFormRef = ref()
 // 初始化验证码
 const initCaptcha = () => {
   // 模拟验证码图片URL，实际项目中应该是后端接口
-  captchaUrl.value = `http://127.0.0.1:8001/admin/Login/captcha?${Date.now()}`
+  captchaUrl.value = `http://localhost:3000/admin/Login/captcha?${Date.now()}`
 }
 
 // 刷新验证码

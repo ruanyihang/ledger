@@ -14,7 +14,6 @@ class Common extends BaseController
 
     public function check_login(){
         $admin_id = Session::get('admin_id');
-        return 1;
         if($admin_id){
             return $admin_id;
         }else{
